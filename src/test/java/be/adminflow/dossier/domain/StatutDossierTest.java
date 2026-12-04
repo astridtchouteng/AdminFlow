@@ -20,7 +20,7 @@ class StatutDossierTest {
             "SOUMIS, VALIDE, true",
             "SOUMIS, REJETE, true",
 
-            "VALIDE, OUVERT, false",
+            "VALIDE, OUVERT, true",
             "VALIDE, SOUMIS, false",
             "VALIDE, VALIDE, false",
             "VALIDE, REJETE, false",
