@@ -12,7 +12,8 @@ public enum StatutDossier {
         return switch (this) {
             case OUVERT -> cible == SOUMIS;
             case SOUMIS -> cible == VALIDE || cible == REJETE || cible == OUVERT;
-            case VALIDE, REJETE -> false;
+            case VALIDE -> cible == OUVERT;
+            case REJETE -> false;
         };
     }
 
