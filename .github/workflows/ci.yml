@@ -1,0 +1,24 @@
+name: CI
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Récupérer le code : le runner est vide
+      - uses: actions/checkout@v7          # dernière version majeure
+      # 2. Installer Java 25 (Temurin, comme sur ta machine)
+      - uses: actions/setup-java@v6        # dernière version majeure
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven                     # garde ~/.m2 entre deux exécutions : builds plus rapides
+      # 3. Le build complet
+      - run: mvn -B verify                 # -B = mode non interactif, logs lisibles en CI
