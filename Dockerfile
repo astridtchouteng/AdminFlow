@@ -13,5 +13,7 @@ RUN mvn -B package -DskipTests          # les tests sont déjà lancé dans le f
 # ---------- Stage 2 : runtime ----------
 FROM eclipse-temurin:25-jre AS runtime
 WORKDIR /app
+RUN useradd --system --no-create-home adminflow   # crée un utilisateur système, sans dossier personnel
+USER adminflow
 COPY --from=build /build/target/adminflow-0.0.1-SNAPSHOT.jar app.jar
 CMD ["java", "-jar", "app.jar"]
