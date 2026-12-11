@@ -4,6 +4,7 @@ public class Main {
 
     static void main() {
 
-        throw new RuntimeException("Test");
+        System.out.println("Hello World! ");
+        System.out.println(" Version B");
     }
 }

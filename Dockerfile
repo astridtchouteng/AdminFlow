@@ -1,11 +1,17 @@
-# Image de départ : un Linux minimal avec seulement le JRE Java 25 (pas de compilateur)
-FROM eclipse-temurin:25-jre
+# ---------- Stage 1 : build ----------
+FROM maven:3.9-eclipse-temurin-25 AS build
+WORKDIR /build
 
-# Dossier de travail dans l'image
+# (a) Ce qui change RAREMENT d'abord : les dépendances (leçon 3, le cache)
+COPY pom.xml .
+RUN mvn -B dependency:go-offline
+
+# (b) Ce qui change SOUVENT ensuite : le code
+COPY src ./src
+RUN mvn -B package -DskipTests          # TODO : les tests doivent-ils tourner ici ? (question 3)
+
+# ---------- Stage 2 : runtime ----------
+FROM eclipse-temurin:25-jre AS runtime
 WORKDIR /app
-
-# Copie TON jar (déjà construit par Maven sur ta machine) dans l'image
-COPY target/adminflow-0.0.1-SNAPSHOT.jar app.jar
-
-# Commande lancée au démarrage de chaque conteneur
+COPY --from=build /build/target/adminflow-0.0.1-SNAPSHOT.jar app.jar
 CMD ["java", "-jar", "app.jar"]
