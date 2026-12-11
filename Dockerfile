@@ -8,7 +8,7 @@ RUN mvn -B dependency:go-offline
 
 # (b) Ce qui change SOUVENT ensuite : le code
 COPY src ./src
-RUN mvn -B package -DskipTests          # TODO : les tests doivent-ils tourner ici ? (question 3)
+RUN mvn -B package -DskipTests          # les tests sont déjà lancé dans le fichier ci.yml
 
 # ---------- Stage 2 : runtime ----------
 FROM eclipse-temurin:25-jre AS runtime
