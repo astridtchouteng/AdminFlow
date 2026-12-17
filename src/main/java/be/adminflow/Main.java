@@ -1,10 +1,12 @@
 package be.adminflow;
 
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
 public class Main {
 
-    static void main() {
-
-        System.out.println("Hello World! ");
-        System.out.println(" Version B");
+    static void main(String[] args) {
+        SpringApplication.run(Main.class, args);
     }
 }
