@@ -1,0 +1,13 @@
+services:
+  database:                                  # le nom du service
+    image: postgres:17                 # image officielle PostgreSQL (Docker Hub)
+    environment:                       # configuration lue par l'image au premier démarrage
+      POSTGRES_DB: adminflow
+      POSTGRES_USER: adminflow
+      POSTGRES_PASSWORD: adminflow     # uniquement pour le développement local
+    ports:
+      - "5430:5430"                    # port de ton PC : port du conteneur
+    volumes:
+      - adminflow-data:/var/lib/postgresql/data
+volumes:
+  adminflow-data:
