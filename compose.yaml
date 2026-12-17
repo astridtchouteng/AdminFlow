@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: adminflow
       POSTGRES_PASSWORD: adminflow     # uniquement pour le développement local
     ports:
-      - "5430:5430"                    # port de ton PC : port du conteneur
+      - "5430:5432"                    # port de ton PC : port du conteneur
     volumes:
       - adminflow-data:/var/lib/postgresql/data
 volumes:
