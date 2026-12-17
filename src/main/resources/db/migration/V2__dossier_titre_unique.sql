@@ -1,0 +1,1 @@
+ALTER TABLE dossier ADD CONSTRAINT dossier_titre_unique UNIQUE (titre);
