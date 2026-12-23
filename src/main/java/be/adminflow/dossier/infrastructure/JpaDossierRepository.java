@@ -1,6 +1,7 @@
 package be.adminflow.dossier.infrastructure;
 
 import be.adminflow.dossier.domain.Dossier;
+import be.adminflow.dossier.domain.StatutDossier;
 import be.adminflow.dossier.domain.port.DossierRepository;
 import be.adminflow.dossier.infrastructure.converters.DossierMapper;
 import be.adminflow.dossier.infrastructure.repository.DossierJpaRepository;
@@ -28,4 +29,8 @@ public class JpaDossierRepository implements DossierRepository {
                 .orElse(null);
     }
 
+    @Override
+    public boolean changerStatut(Long id, StatutDossier cible, StatutDossier source) {
+        return repository.updateStatut(id, cible, source) > 0;
+    }
 }
