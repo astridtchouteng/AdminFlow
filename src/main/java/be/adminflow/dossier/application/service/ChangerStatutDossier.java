@@ -15,12 +15,11 @@ public class ChangerStatutDossier {
         this.repository = repository;
     }
 
-    public void changerStatut(Long id, StatutDossier cible) {
+    public Dossier changerStatut(Long id, StatutDossier cible) {
 
         Dossier dossierLu = repository.findById(id);
         if (repository.changerStatut(id, cible, dossierLu.statut())) {
-            repository.findById(id);
-            return;
+            return repository.findById(id);
         }
         throw new TransitionInterditeException(dossierLu.statut(), cible);
     }
