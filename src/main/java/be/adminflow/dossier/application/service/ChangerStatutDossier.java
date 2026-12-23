@@ -18,6 +18,9 @@ public class ChangerStatutDossier {
     public Dossier changerStatut(Long id, StatutDossier cible) {
 
         Dossier dossierLu = repository.findById(id);
+        if (!dossierLu.statut().peutPasserA(cible)) {
+            throw new TransitionInterditeException(dossierLu.statut(), cible);
+        }
         if (repository.changerStatut(id, cible, dossierLu.statut())) {
             return repository.findById(id);
         }
